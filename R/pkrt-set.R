@@ -92,27 +92,10 @@ set_option.bib <- function(x) {
 "
 
 make_pkrt_set_details <- function() {
-  out <- lapply(names(.details), function(key, value = .details[[key]]) {
-    default <- unclass(.__settings__[[key]])
-    if (!is.list(value)) {
-      value <- as.list(value)
-    }
-    if (is.null(value$type)) {
-      value$type <- typeof(default)
-    }
-    sprintf(dedent(.layout), key, value$type, deparse(default), value[[1]])
+  layout <- dedent(.layout)
+  out <- lapply(names(.__settings__), function(key, x = .__settings__[[key]]) {
+    attrs <- attributes(x)
+    sprintf(layout, key, attrs$type, deparse(unstructure(x)), attrs$desc)
   })
   collapse(out)
 }
-
-.details <- list(
-  bib = list(
-    "Name or index of the `.bib` file to save references to.",
-    type = "character|numeric"
-  ),
-  pkg = "Template used to cite a package.",
-  pkg_list = "Template used in `pkrt_list()`.",
-  r = "Template used to cite R.",
-  sep = "Separator used between packages in inline chunks.",
-  sep_last = "Separator used between the last two packages in inline chunks."
-)

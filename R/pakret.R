@@ -19,6 +19,11 @@ extract <- function(x, pattern) {
   regmatches(x, locs)[[1]]
 }
 
+add_class <- function(x, cls) {
+  class(x) <- cls
+  x
+}
+
 as_pkg <- function(x) {
   if (is_r(x)) {
     return(as_r())

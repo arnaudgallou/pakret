@@ -1,15 +1,39 @@
-add_class <- function(x, cls) {
-  class(x) <- cls
-  x
+new_setting <- function(x, value, desc, type = typeof(value)) {
+  structure(value, desc = desc, class = x, type = type)
 }
 
 .__settings__ <- list(
-  bib = add_class(1L, "bib"),
-  pkg = add_class("the ':pkg' package version :ver [:ref]", "template"),
-  pkg_list = add_class("':pkg' v. :ver [:ref]", "template"),
-  r = add_class("R version :ver [:ref]", "template"),
-  sep = add_class(", ", "str"),
-  sep_last = add_class(", and ", "str")
+  bib = new_setting(
+    "bib",
+    value = 1L,
+    desc = "Name or index of the `.bib` file to save references to.",
+    type = "character|numeric"
+  ),
+  pkg = new_setting(
+    "template",
+    value = "the ':pkg' package version :ver [:ref]",
+    desc = "Template used to cite a package."
+  ),
+  pkg_list = new_setting(
+    "template",
+    value = "':pkg' v. :ver [:ref]",
+    desc = "Template used in `pkrt_list()`."
+  ),
+  r = new_setting(
+    "template",
+    value = "R version :ver [:ref]",
+    desc = "Template used to cite R."
+  ),
+  sep = new_setting(
+    "str",
+    value = ", ",
+    desc = "Separator used between packages in inline chunks."
+  ),
+  sep_last = new_setting(
+    "str",
+    value = ", and ",
+    desc = "Separator used between the last two packages in inline chunks."
+  )
 )
 
 .__pakret__ <- new.env(parent = emptyenv())
